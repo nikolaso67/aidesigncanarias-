@@ -61,7 +61,7 @@ export default async function BlogPostPage({
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     url,
     inLanguage: "es-ES",
     keywords: post.keywords?.join(", "),

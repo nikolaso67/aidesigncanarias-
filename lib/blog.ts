@@ -8,6 +8,8 @@ export interface BlogPost {
   content: string;
   keywords: string[];
   publishedAt: string;
+  /** Fecha de la última revisión de contenido, si la hubo (ISO). Va al sitemap y al JSON-LD. */
+  updatedAt?: string;
 }
 
 // Los posts viven como archivos JSON en el repo (content/blog/<slug>.json).
