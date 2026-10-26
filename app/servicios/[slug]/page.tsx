@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { services, getService } from "../data";
 import { getProjectsForService } from "../../data/portfolio";
+import { getAllPosts } from "../../../lib/blog";
 import ServiceProof from "../../components/agency/ServiceProof";
 import ServicePricing from "../../components/agency/ServicePricing";
 
@@ -53,6 +54,20 @@ export default async function ServicePage({
 
   const BASE = "https://aidesigncanarias.com";
   const relatedProjects = getProjectsForService(slug);
+
+  // Enlazado interno declarado en data.ts. Un slug que no exista rompe el build:
+  // mejor eso que publicar un enlace roto sin enterarse.
+  const allPosts = await getAllPosts();
+  const guides = service.related.posts.map((postSlug) => {
+    const post = allPosts.find((p) => p.slug === postSlug);
+    if (!post) throw new Error(`Servicio "${slug}": el post relacionado "${postSlug}" no existe`);
+    return post;
+  });
+  const relatedServices = service.related.services.map((serviceSlug) => {
+    const s = getService(serviceSlug);
+    if (!s) throw new Error(`Servicio "${slug}": el servicio relacionado "${serviceSlug}" no existe`);
+    return s;
+  });
   const hasProof = slug === "integracion-ia" || relatedProjects.length > 0;
   const whatsappHref = `https://wa.me/34605007753?text=${encodeURIComponent(
     "Hola, me gustaría información sobre " + service.title + ".",
@@ -263,6 +278,49 @@ export default async function ServicePage({
         whatsappHref={whatsappHref}
         bgClassName={hasProof ? "bg-white" : "bg-paper"}
       />
+
+      {/* Enlazado interno: guías del blog y servicios relacionados */}
+      <section className={`py-20 px-6 ${hasProof ? "bg-paper" : "bg-white"}`}>
+        <div className="max-w-5xl mx-auto grid gap-14 lg:grid-cols-2">
+          <nav aria-label="Guías relacionadas">
+            <h2 className="font-display text-2xl font-bold text-ink mb-6">Para saber más</h2>
+            <ul className="space-y-4">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link
+                    href={`/blog/${g.slug}`}
+                    className="group block p-5 rounded-2xl border border-ink/10 bg-white hover:border-ink transition-colors"
+                  >
+                    <span className="block font-semibold text-ink leading-snug group-hover:text-accent transition-colors">
+                      {g.title}
+                    </span>
+                    <span className="mt-2 block text-sm text-slate-500 line-clamp-2">{g.description}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label="Servicios relacionados">
+            <h2 className="font-display text-2xl font-bold text-ink mb-6">Suele ir junto con</h2>
+            <ul className="space-y-4">
+              {relatedServices.map((r) => (
+                <li key={r.slug}>
+                  <Link
+                    href={`/servicios/${r.slug}`}
+                    className="group flex items-center justify-between gap-4 p-5 rounded-2xl border border-ink/10 bg-white hover:border-ink transition-colors"
+                  >
+                    <span>
+                      <span className="block font-semibold text-ink group-hover:text-accent transition-colors">{r.title}</span>
+                      <span className="mt-1 block text-sm text-slate-500">{r.pricing.headline}</span>
+                    </span>
+                    <span className="text-ink transition-transform group-hover:translate-x-1" aria-hidden>→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="grain relative py-20 px-6 bg-ink overflow-hidden">

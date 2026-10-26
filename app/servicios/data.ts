@@ -28,6 +28,13 @@ export interface Service {
   guide?: { heading: string; paragraphs: string[] }[];
   /** Preguntas frecuentes opcionales; también se publican como FAQPage JSON-LD. */
   faq?: { q: string; a: string }[];
+  /**
+   * Enlazado interno: slugs de servicios y de posts del blog que se enlazan al
+   * pie de la página. Sin esto, varias páginas solo eran alcanzables desde el
+   * footer o el índice del blog y Google las dejaba sin indexar. Un slug que no
+   * exista rompe el build (ver app/servicios/[slug]/page.tsx).
+   */
+  related: { services: string[]; posts: string[] };
 }
 
 export const services: Service[] = [
@@ -118,6 +125,14 @@ export const services: Service[] = [
         a: "La tienda online cuesta 500 € más 50 € al mes de mantenimiento, con pasarela de pago, gestión de productos y pedidos.",
       },
     ],
+    related: {
+      services: ["identidad-visual-branding", "mantenimiento-web", "seo-posicionamiento-canarias"],
+      posts: [
+        "errores-comunes-en-webs-de-negocios-canarios-2026-06-04",
+        "web-profesional-vs-redes-sociales-que-necesita-tu-negocio-en-canarias-2026-07-13",
+        "diseno-web-accesible-para-negocios-en-las-palmas-2026-06-18",
+      ],
+    },
   },
   {
     slug: "integracion-ia",
@@ -152,6 +167,13 @@ export const services: Service[] = [
         { label: "Mantenimiento", price: "39€/mes", note: "Web nuestra · 59€/mes si es web externa" },
       ],
     },
+    related: {
+      services: ["diseno-web-gran-canaria", "apps-web-progresivas", "software-a-medida"],
+      posts: [
+        "ventajas-de-tener-chatbot-con-ia-en-tu-negocio-local-2026-05-04",
+        "inteligencia-artificial-para-negocios-locales-en-canarias-2026-06-11",
+      ],
+    },
   },
   {
     slug: "seo-posicionamiento-canarias",
@@ -183,6 +205,14 @@ export const services: Service[] = [
       breakdown: [
         { label: "SEO local", price: "149€/mes", note: "On-page, Google Business, informe mensual" },
         { label: "Combo redes + SEO", price: "249€/mes", note: "Ahorras 69€/mes frente a contratarlo por separado" },
+      ],
+    },
+    related: {
+      services: ["publicidad-digital", "diseno-web-gran-canaria", "consultoria-digital"],
+      posts: [
+        "seo-local-para-negocios-en-canarias-guia-completa-2026-06-01",
+        "cuanto-tarda-en-posicionarse-una-web-nueva-en-gran-canaria-2026-06-15",
+        "por-que-tu-negocio-necesita-google-business-profile-en-canarias-2026-06-08",
       ],
     },
   },
@@ -257,6 +287,13 @@ export const services: Service[] = [
         a: "Entre 7 y 14 días desde que das el visto bueno al diseño, siempre que tengamos las fotos y los datos de los productos. Antes de pagar te enseñamos una primera versión funcionando.",
       },
     ],
+    related: {
+      services: ["apps-web-progresivas", "publicidad-digital", "identidad-visual-branding"],
+      posts: [
+        "como-crear-una-tienda-online-en-gran-canaria-paso-a-paso-2026-07-02",
+        "tienda-online-para-comercios-locales-en-las-palmas-2026-05-28",
+      ],
+    },
   },
   {
     slug: "identidad-visual-branding",
@@ -331,6 +368,13 @@ export const services: Service[] = [
         a: "Sí. Si haces la identidad y la web con nosotros, la web sale directamente con tus colores, tipografías y logo nuevos.",
       },
     ],
+    related: {
+      services: ["diseno-web-gran-canaria", "publicidad-digital", "consultoria-digital"],
+      posts: [
+        "branding-para-pequenos-negocios-en-las-palmas-2026-04-18",
+        "web-profesional-vs-redes-sociales-que-necesita-tu-negocio-en-canarias-2026-07-13",
+      ],
+    },
   },
   {
     slug: "apps-web-progresivas",
@@ -398,6 +442,13 @@ export const services: Service[] = [
         a: "Una app nativa se programa por separado para iPhone y Android y se publica en las tiendas, lo que la hace bastante más cara y lenta de actualizar. Una app web progresiva es un solo desarrollo que funciona en los dos sistemas y se actualiza al instante.",
       },
     ],
+    related: {
+      services: ["tiendas-online", "software-a-medida", "integracion-ia"],
+      posts: [
+        "pwa-vs-app-nativa-que-conviene-a-los-negocios-canarios-2026-05-18",
+        "como-crear-una-tienda-online-en-gran-canaria-paso-a-paso-2026-07-02",
+      ],
+    },
   },
   {
     slug: "mantenimiento-web",
@@ -481,6 +532,13 @@ export const services: Service[] = [
         a: "En menos de 24 horas hábiles, por WhatsApp o email y en español. Si la web se cae, la vigilancia nos avisa y nos ponemos con ello sin esperar a que nos escribas.",
       },
     ],
+    related: {
+      services: ["diseno-web-gran-canaria", "seo-posicionamiento-canarias", "consultoria-digital"],
+      posts: [
+        "errores-comunes-en-webs-de-negocios-canarios-2026-06-04",
+        "diseno-web-accesible-para-negocios-en-las-palmas-2026-06-18",
+      ],
+    },
   },
   {
     slug: "software-a-medida",
@@ -507,6 +565,13 @@ export const services: Service[] = [
     ],
     description: "Herramientas digitales hechas para tu negocio: facturación, reservas, pedidos, inventario y más. Sin licencias eternas.",
     pricing: { headline: "Desde 990€", note: "Presupuesto cerrado tras briefing · solo cerramos proyectos que compensen" },
+    related: {
+      services: ["integracion-ia", "apps-web-progresivas", "consultoria-digital"],
+      posts: [
+        "inteligencia-artificial-para-negocios-locales-en-canarias-2026-06-11",
+        "pwa-vs-app-nativa-que-conviene-a-los-negocios-canarios-2026-05-18",
+      ],
+    },
   },
   {
     slug: "consultoria-digital",
@@ -583,6 +648,14 @@ export const services: Service[] = [
         a: "No. La auditoría la hacemos nosotros y la sesión de repaso puede ser por videollamada o llamada.",
       },
     ],
+    related: {
+      services: ["seo-posicionamiento-canarias", "publicidad-digital", "identidad-visual-branding"],
+      posts: [
+        "como-mejorar-la-presencia-digital-de-una-ferreteria-en-gran-canaria-2026-04-20",
+        "web-profesional-vs-redes-sociales-que-necesita-tu-negocio-en-canarias-2026-07-13",
+        "errores-comunes-en-webs-de-negocios-canarios-2026-06-04",
+      ],
+    },
   },
   {
     slug: "publicidad-digital",
@@ -662,6 +735,13 @@ export const services: Service[] = [
         a: "El botón funciona, pero da poco control. Desde el Administrador de anuncios se puede elegir el objetivo (por ejemplo, mensajes a WhatsApp), comparar anuncios y medir lo que importa, por el mismo dinero.",
       },
     ],
+    related: {
+      services: ["seo-posicionamiento-canarias", "consultoria-digital", "identidad-visual-branding"],
+      posts: [
+        "publicidad-digital-para-pequenos-negocios-en-canarias-2026-04-27",
+        "como-atraer-clientes-turistas-con-tu-web-en-el-sur-de-gran-canaria-2026-07-20",
+      ],
+    },
   },
 ];
 
