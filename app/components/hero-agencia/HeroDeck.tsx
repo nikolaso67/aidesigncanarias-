@@ -47,7 +47,7 @@ export default function HeroDeck() {
             Demo gratis antes de pagar
           </span>
 
-          <h1 className="mt-8 font-display font-bold tracking-tight leading-[0.92] text-[clamp(2.75rem,min(5.6vw,11vh),6.25rem)]">
+          <h1 className="mt-8 font-display font-bold tracking-tight leading-[0.92] text-[clamp(2.75rem,min(5.6vw,11vh),5.5rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
               <span className="ha-line block">Agencia digital</span>
             </span>{" "}
