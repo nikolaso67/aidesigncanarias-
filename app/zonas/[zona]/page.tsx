@@ -47,7 +47,7 @@ export default async function ZonaPage({
         "@id": `${BASE}/#business`,
         name: "AI Design Canarias",
         url: BASE,
-        telephone: "+34605007753",
+        telephone: "+34685973100",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Las Palmas de Gran Canaria",
@@ -123,7 +123,7 @@ export default async function ZonaPage({
               Solicitar presupuesto gratis
             </Link>
             <a
-              href={`https://wa.me/34605007753?text=${encodeURIComponent(`Hola, soy un negocio en ${zona.nombre} y me gustaría información sobre diseño web.`)}`}
+              href={`https://wa.me/34685973100?text=${encodeURIComponent(`Hola, soy un negocio en ${zona.nombre} y me gustaría información sobre diseño web.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-8 py-4 rounded-full border border-white/20 hover:border-white/60 hover:bg-white/5 transition-colors font-semibold text-white/90 text-center"

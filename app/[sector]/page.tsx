@@ -83,7 +83,7 @@ export default async function SectorPage({
         "@id": `${BASE}/#business`,
         name: "AI Design Canarias",
         url: BASE,
-        telephone: "+34605007753",
+        telephone: "+34685973100",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Las Palmas de Gran Canaria",
@@ -117,7 +117,7 @@ export default async function SectorPage({
     },
   ];
 
-  const whatsappHref = `https://wa.me/34605007753?text=${encodeURIComponent(sector.whatsappMsg)}`;
+  const whatsappHref = `https://wa.me/34685973100?text=${encodeURIComponent(sector.whatsappMsg)}`;
 
   return (
     <>

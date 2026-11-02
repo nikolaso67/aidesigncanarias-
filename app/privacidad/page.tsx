@@ -21,7 +21,7 @@ export default function PrivacidadPage() {
             <li><strong>Titular:</strong> Nikolay Cocolina Ojeda (nombre comercial AI Design Canarias)</li>
             <li><strong>NIF:</strong> 42230303A</li>
             <li><strong>Correo electrónico:</strong> info@aidesigncanarias.com</li>
-            <li><strong>Teléfono:</strong> +34 605 007 753</li>
+            <li><strong>Teléfono:</strong> +34 685 973 100</li>
             <li><strong>Domicilio:</strong> Las Palmas de Gran Canaria, Gran Canaria, Islas Canarias</li>
           </ul>
         </section>

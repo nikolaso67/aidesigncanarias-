@@ -100,7 +100,7 @@ const structuredData = {
         "Agencia de diseño web e inteligencia artificial en Gran Canaria. Webs profesionales, SEO, tiendas online y chatbots con IA.",
       url: SITE_URL,
       email: "info@aidesigncanarias.com",
-      telephone: "+34605007753",
+      telephone: "+34685973100",
       image: `${SITE_URL}/opengraph-image`,
       logo: `${SITE_URL}/opengraph-image`,
       address: {
@@ -118,8 +118,8 @@ const structuredData = {
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-          opens: "09:00",
-          closes: "21:00",
+          opens: "00:00",
+          closes: "23:59",
         },
       ],
       areaServed: [

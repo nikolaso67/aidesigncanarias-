@@ -67,7 +67,7 @@ export default async function ProyectoPage({
     .filter((s) => s !== undefined);
   const sector = caseStudy.sectorSlug ? getSector(caseStudy.sectorSlug) : undefined;
   const otherProjects = portfolioProjects.filter((p) => p.slug !== slug).slice(0, 3);
-  const whatsappHref = `https://wa.me/34605007753?text=${encodeURIComponent(
+  const whatsappHref = `https://wa.me/34685973100?text=${encodeURIComponent(
     `Hola, he visto el proyecto ${project.name} en vuestra web y me gustaría algo parecido para mi negocio.`,
   )}`;
 

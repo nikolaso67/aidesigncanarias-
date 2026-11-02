@@ -49,11 +49,11 @@ export default function FooterV2() {
               <span aria-hidden>→</span>
             </a>
             <a
-              href="tel:+34605007753"
+              href="tel:+34685973100"
               className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/20 hover:border-white/50 transition-colors font-semibold"
               data-cursor
             >
-              605 007 753
+              685 973 100
             </a>
           </div>
         </div>
@@ -140,13 +140,13 @@ export default function FooterV2() {
                 </a>
               </li>
               <li>
-                <a href="https://wa.me/34605007753" className="text-sm text-slate-300 hover:text-white transition-colors" data-cursor>
+                <a href="https://wa.me/34685973100" className="text-sm text-slate-300 hover:text-white transition-colors" data-cursor>
                   WhatsApp
                 </a>
               </li>
               <li>
-                <a href="tel:+34605007753" className="text-sm text-slate-300 hover:text-white transition-colors" data-cursor>
-                  605 007 753
+                <a href="tel:+34685973100" className="text-sm text-slate-300 hover:text-white transition-colors" data-cursor>
+                  685 973 100
                 </a>
               </li>
             </ul>

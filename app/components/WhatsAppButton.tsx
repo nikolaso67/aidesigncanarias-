@@ -1,5 +1,5 @@
 export default function WhatsAppButton() {
-  const phone = "34605007753";
+  const phone = "34685973100";
   const message = encodeURIComponent("Hola, me gustaría información sobre vuestros servicios de diseño web.");
 
   return (

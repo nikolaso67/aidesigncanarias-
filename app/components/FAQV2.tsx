@@ -23,7 +23,7 @@ export default function FAQV2() {
               description={
                 <>
                   Si tu duda no está aquí, escríbenos por{" "}
-                  <a href="https://wa.me/34605007753" className="text-accent hover:text-accent-bright underline-offset-4 underline">
+                  <a href="https://wa.me/34685973100" className="text-accent hover:text-accent-bright underline-offset-4 underline">
                     WhatsApp
                   </a>{" "}
                   y respondemos al momento.

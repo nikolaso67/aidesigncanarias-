@@ -69,7 +69,7 @@ export default async function ServicePage({
     return s;
   });
   const hasProof = slug === "integracion-ia" || relatedProjects.length > 0;
-  const whatsappHref = `https://wa.me/34605007753?text=${encodeURIComponent(
+  const whatsappHref = `https://wa.me/34685973100?text=${encodeURIComponent(
     "Hola, me gustaría información sobre " + service.title + ".",
   )}`;
 
@@ -84,7 +84,7 @@ export default async function ServicePage({
         "@id": `${BASE}/#business`,
         name: "AI Design Canarias",
         url: BASE,
-        telephone: "+34605007753",
+        telephone: "+34685973100",
         address: {
           "@type": "PostalAddress",
           addressLocality: "Las Palmas de Gran Canaria",

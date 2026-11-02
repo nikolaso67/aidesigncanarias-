@@ -24,7 +24,7 @@ export default function AvisoLegalPage() {
             <li><strong>Actividad:</strong> Diseño web, desarrollo de software e integración de inteligencia artificial</li>
             <li><strong>Domicilio:</strong> Las Palmas de Gran Canaria, Gran Canaria, Islas Canarias, España</li>
             <li><strong>Correo electrónico:</strong> info@aidesigncanarias.com</li>
-            <li><strong>Teléfono:</strong> +34 605 007 753</li>
+            <li><strong>Teléfono:</strong> +34 685 973 100</li>
             <li><strong>Sitio web:</strong> https://aidesigncanarias.com</li>
           </ul>
         </section>
