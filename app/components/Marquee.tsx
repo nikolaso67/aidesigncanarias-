@@ -1,5 +1,7 @@
 "use client";
 
+import { useNavidad } from "../lib/navidad";
+
 // Sin nombres de negocios: una cinta así se lee como "clientes que confían en
 // nosotros", y los proyectos con nombre real son propuestas, no clientes.
 const ITEMS = [
@@ -17,7 +19,10 @@ const ITEMS = [
 /** Marquee horizontal infinito, full-width. CSS-driven, sin JS por frame. */
 export default function Marquee() {
   // duplicamos la lista para que el loop sea visualmente continuo
-  const doubled = [...ITEMS, ...ITEMS];
+  // En Navidad la cinta abre con una felicitación (se quita sola después de Reyes)
+  const navidad = useNavidad();
+  const items = navidad ? ["Felices fiestas", ...ITEMS] : ITEMS;
+  const doubled = [...items, ...items];
 
   return (
     <div

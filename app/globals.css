@@ -82,3 +82,62 @@ h2 {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
+
+/* Navidad (app/components/Nieve.tsx): copos violeta que caen despacio en el hero */
+@keyframes copo-cae {
+  from { transform: translate3d(0, -10vh, 0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  to   { transform: translate3d(var(--drift, 0px), 105vh, 0); opacity: 0; }
+}
+.copo {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: var(--accent-bright);
+  opacity: 0;
+  filter: blur(0.5px);
+  animation-name: copo-cae;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+.copo:nth-child(3n) { background: var(--accent); }
+.copo:nth-child(4n) { background: #c9c4ff; }
+/* Navidad (app/components/Reno.tsx): cruza el hero en ~55 % del ciclo y descansa fuera de pantalla el resto */
+@keyframes reno-cruza {
+  /* Empieza más a la izquierda que su ancho (reno + trineo ≈ 226 px) para no aparecer de golpe */
+  0%   { transform: translate3d(-280px, 30px, 0); }
+  55%  { transform: translate3d(calc(100vw + 40px), -20px, 0); }
+  100% { transform: translate3d(calc(100vw + 40px), -20px, 0); }
+}
+@keyframes reno-flota {
+  from { transform: translateY(-5px) rotate(-3deg); }
+  to   { transform: translateY(5px) rotate(2deg); }
+}
+@keyframes reno-chispa {
+  0%   { opacity: 0; transform: scale(0.4); }
+  30%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.2) translateY(6px); }
+}
+.reno-cruza {
+  animation: reno-cruza 26s linear 2s infinite both;
+  will-change: transform;
+}
+.reno-flota {
+  animation: reno-flota 1.1s ease-in-out infinite alternate;
+}
+.reno-chispa {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #f3c969;
+  box-shadow: 0 0 8px 2px rgba(243, 201, 105, 0.6);
+  opacity: 0;
+  animation: reno-chispa 1s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nieve,
+  .reno-vuelo { display: none; }
+}

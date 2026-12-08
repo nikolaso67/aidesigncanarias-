@@ -2,6 +2,9 @@
 
 import { useRef, type CSSProperties } from "react";
 import Piece from "./Pieces";
+import Nieve from "../Nieve";
+import Reno from "../Reno";
+import { useNavidad } from "../../lib/navidad";
 import { DISCIPLINES, useHeroIntro, useRotation } from "./shared";
 
 /**
@@ -27,6 +30,7 @@ export default function HeroDeck() {
   const sectionRef = useRef<HTMLElement>(null);
   const { active, setActive, choose, paused, setPaused } = useRotation(N);
   useHeroIntro(sectionRef);
+  const navidad = useNavidad();
 
   const pause = { onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false) };
 
@@ -37,6 +41,8 @@ export default function HeroDeck() {
         className="absolute right-[-15%] top-[5%] w-[60vw] h-[60vw] max-w-[900px] max-h-[900px] rounded-full bg-accent/[0.09] blur-3xl pointer-events-none"
         aria-hidden
       />
+      <Nieve />
+      <Reno />
 
       <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 lg:pt-24 lg:pb-12 min-h-[100dvh] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         <div className="lg:col-span-7">
@@ -46,6 +52,11 @@ export default function HeroDeck() {
             </svg>
             Demo gratis antes de pagar
           </span>
+          {navidad && (
+            <span className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-accent/10 px-3 py-1.5 text-sm font-medium text-accent align-middle">
+              <span aria-hidden>✦</span> Felices fiestas
+            </span>
+          )}
 
           <h1 className="mt-8 font-display font-bold tracking-tight leading-[0.92] text-[clamp(2.75rem,min(5.6vw,11vh),5.5rem)]">
             <span className="block overflow-hidden pb-[0.06em]">
