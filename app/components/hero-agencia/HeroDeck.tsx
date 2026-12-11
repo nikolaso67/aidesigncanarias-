@@ -5,6 +5,7 @@ import Piece from "./Pieces";
 import Nieve from "../Nieve";
 import Reno from "../Reno";
 import { useNavidad } from "../../lib/navidad";
+import { usePromo } from "../../lib/promo";
 import { DISCIPLINES, useHeroIntro, useRotation } from "./shared";
 
 /**
@@ -31,6 +32,8 @@ export default function HeroDeck() {
   const { active, setActive, choose, paused, setPaused } = useRotation(N);
   useHeroIntro(sectionRef);
   const navidad = useNavidad();
+  // Con la franja de la promo encima del menú, el hero baja un poco para no pegarse al logo
+  const promo = usePromo();
 
   const pause = { onMouseEnter: () => setPaused(true), onMouseLeave: () => setPaused(false) };
 
@@ -44,7 +47,7 @@ export default function HeroDeck() {
       <Nieve />
       <Reno />
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-28 pb-20 lg:pt-24 lg:pb-12 min-h-[100dvh] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className={`relative max-w-7xl mx-auto px-6 ${promo ? "pt-40 lg:pt-36" : "pt-28 lg:pt-24"} pb-20 lg:pb-12 min-h-[100dvh] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center`}>
         <div className="lg:col-span-7">
           <span className="ha-pill inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-1.5 text-sm font-medium text-slate-700">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="w-3.5 h-3.5 text-accent" aria-hidden>

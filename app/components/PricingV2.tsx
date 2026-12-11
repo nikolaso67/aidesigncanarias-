@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionTitle from "./agency/SectionTitle";
+import { PROMO, usePromo } from "../lib/promo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -59,6 +60,7 @@ const plans = [
 
 export default function PricingV2() {
   const sectionRef = useRef<HTMLElement>(null);
+  const promo = usePromo();
 
   useGSAP(
     () => {
@@ -98,6 +100,27 @@ export default function PricingV2() {
           />
         </div>
 
+        {promo && (
+          <div className="mb-10 flex flex-col gap-3 rounded-3xl border border-accent/25 bg-accent/[0.07] p-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <span className="mb-1 block text-xs font-bold uppercase tracking-widest text-accent">
+                Promo · Estrena web en enero
+              </span>
+              <p className="text-slate-800">
+                Con cualquier web te regalamos <strong className="font-semibold">{PROMO.regalo}</strong> (valor{" "}
+                {PROMO.valorRegalo}). Solo {PROMO.plazas} negocios, hasta el {PROMO.hastaTexto}.
+              </p>
+            </div>
+            <a
+              href="#contacto"
+              className="shrink-0 rounded-full bg-accent px-6 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-ink"
+              data-cursor
+            >
+              Quiero la promo
+            </a>
+          </div>
+        )}
+
         <div className="prv2-grid grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {plans.map((plan) => (
             <div
@@ -111,6 +134,11 @@ export default function PricingV2() {
               {plan.highlighted && (
                 <span className="absolute -top-3 left-8 bg-accent text-white text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full">
                   Más popular
+                </span>
+              )}
+              {promo && !plan.highlighted && (
+                <span className="absolute -top-3 left-8 bg-white text-accent border border-accent/30 text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+                  🎁 Promo enero
                 </span>
               )}
 

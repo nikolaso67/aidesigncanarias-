@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ParticleCanvas from "./ParticleCanvas";
 import Parallax from "./agency/Parallax";
+import { PROMO, usePromo } from "../lib/promo";
 
 const SERVICIOS = [
   "Diseño web",
@@ -18,6 +19,9 @@ export default function ContactV2() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [servicios, setServicios] = useState<string[]>([]);
+  // Mientras dure la promo, sale primera para que quien viene por ella lo marque
+  const promo = usePromo();
+  const opciones = promo ? [PROMO.etiquetaFormulario, ...SERVICIOS] : SERVICIOS;
 
   function toggleServicio(s: string) {
     setServicios((prev) =>
@@ -106,7 +110,7 @@ export default function ContactV2() {
                 </span>
               </label>
               <div className="flex flex-wrap gap-2">
-                {SERVICIOS.map((s) => (
+                {opciones.map((s) => (
                   <button
                     key={s}
                     type="button"

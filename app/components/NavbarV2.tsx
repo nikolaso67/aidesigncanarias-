@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import PromoBanner from "./PromoBanner";
 
 const links = [
   { label: "Servicios", href: "#servicios" },
@@ -43,6 +44,7 @@ export default function NavbarV2({ heroTone = "dark" }: { heroTone?: "dark" | "l
           : "bg-transparent"
       }`}
     >
+      <PromoBanner />
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <a href="/" className="flex items-center shrink-0" data-cursor>
           <Image
